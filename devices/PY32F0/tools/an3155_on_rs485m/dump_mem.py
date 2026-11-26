@@ -26,7 +26,7 @@ def try_read(dev, addr, size, maxtry):
         data = dev.read_mem(addr, size)
         if isinstance(data, bytes) and len(data) == size:
             return data
-    raise Exception("try read at 0x{addr:08x} size={size} {maxtry} trys failed")
+    raise Exception(f"try read at 0x{addr:08x} size={size} {maxtry} trys failed")
 
 
 if __name__ == '__main__':

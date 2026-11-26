@@ -22,6 +22,7 @@ from pymodbus.pdu import ModbusRequest, ModbusResponse
 # ref docs:
 # https://pymodbus-n.readthedocs.io/en/latest/source/example/custom_message.html
 
+# 只在pymodbus 3.6.9版本上测试过，3.7.0以上版本修改了ModbusPDU类，无法使用
 
 class GetInfoRequest(ModbusRequest):
     function_code = 0x41

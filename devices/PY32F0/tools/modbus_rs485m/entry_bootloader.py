@@ -41,6 +41,10 @@ if __name__ == '__main__':
   while True:
       s.write(pack)
       a = s.read(256)
-      if len(a) >= 4 and a[0] == pack[0] and (a[1]&0x7f) == pack[1]:
+      if len(a) >= 4:
           print(a.hex())
-          break
+          if a[:2] == pack[:2]:
+              print('接收到有效响应')
+              break
+          else:
+              print('不是有效响应')

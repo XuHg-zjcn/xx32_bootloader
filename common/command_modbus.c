@@ -176,6 +176,7 @@ static int cmdfunc_go(uint8_t *p, uint32_t size)
   }
   uint32_t addr = read_32b_bigend(p+2);
   Op_GoProgram(addr);
+  //TODO: 响应包实际无法顺利发送，因为已跳转到目标地址，需改为提前发送
   /* output pack same with input pack */
   return 6; //原样返回
 }
