@@ -48,6 +48,7 @@
 /* Private variables ---------------------------------------------------------*/
 const uint8_t bl_ver = 0x01;  //自定义版本，用于测试
 const uint16_t pid = 0x0440;  //STM32F10xxx 小容量
+extern uint32_t check_ram_sign_result;
 
 #if INTERFACE_USE_SWITCHABLE
 CmdIntface *pcmdif;
@@ -99,7 +100,7 @@ int main(void)
     }
 #if (BOOT_MODE == BOOT_ENTRY_WAIT)
   if((CmdRx == 0) && (HAL_GetTick() > BOOT_WAIT_MS)){
-    if((check_mainprogram() == 0) && (check_ram_bootloader_sign() == 0)){
+    if((check_mainprogram() == 0) && (check_ram_sign_result == 0)){
       Op_GoProgram(MAIN_PROGRAM_ADDR);
     }else{
       CmdRx = 1;

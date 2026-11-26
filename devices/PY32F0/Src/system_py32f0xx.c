@@ -139,6 +139,7 @@ void SystemInit(void)
   /* Set the HSI clock to 8MHz by default */
   RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) | (0x1 << 13) | ((*(uint32_t *)(0x1FFF0F04)) & 0x1FFF);
 
+  check_ram_bootloader_sign(); //这时RAM中的标志还未覆盖，能检测到
 #if (BOOT_MODE == BOOT_ENTRY_FAST)
   check_and_auto_entry_mainprogram();
 #endif

@@ -30,6 +30,7 @@
 #define C_SQRT2 (0x6a09e667) //int(sqrt(2)*2^32)&0xffffffff
 #define C_SQRT3 (0xbb67ae85) //int(sqrt(3)*2^32)&0xffffffff
 
+uint32_t check_ram_sign_result __attribute__((section(".bss.nofill"))); //startup file不会对此变量填充0
 const char magic_bl[16] __attribute__((aligned(4))) = "EntryBootloader";
 
 int check_mainprogram()
@@ -67,23 +68,30 @@ int check_mainprogram()
   return 0;
 }
 
-int check_ram_bootloader_sign()
+/*
+ * @berif 检查内存0x20000000处是否有特定标志
+ * @params none
+ * @retval none
+ * @note 只在SystemInit中调用一次，请勿在其他地方调用
+ */
+void check_ram_bootloader_sign()
 {
   //内存0x20000000处需要存放指定字符串才能进入bootloadr，否则执行主程序
   const uint32_t *p = (uint32_t *)SRAM_BASE;
   const uint32_t *pm = (const uint32_t *)magic_bl;
   for(int i=0;i<4;i++){
     if(p[i] != pm[i]){ //一次比较4字节
-      return 0;
+      check_ram_sign_result = 0;
+      return;
     }
   }
+  check_ram_sign_result = 1;
   //检测到内存带有"EntryBootloader"字符串
-  return 1;
 }
 
 void check_and_auto_entry_mainprogram()
 {
-  if((check_mainprogram() == 0) && (check_ram_bootloader_sign() == 0)){
+  if((check_mainprogram() == 0) && (check_ram_sign_result == 0)){
     //检测到主程序完好且RAM中没有进入bootloader标志，执行主程序
     Op_GoProgram(MAIN_PROGRAM_ADDR);
   }

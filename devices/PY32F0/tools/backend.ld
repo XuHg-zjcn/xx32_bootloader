@@ -47,6 +47,9 @@
 ** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **
 *****************************************************************************
+* 此linkscript 经过修改,用于创建bootloader程序
+* FLASH改为0x0800f000后4kB空间(Flash尾部4kB空间)
+* 添加".bss.nofill"段，不被启动文件覆盖
 */
 
 /* Entry Point */
@@ -157,6 +160,7 @@ SECTIONS
   . = ALIGN(4);
   .bss :
   {
+    *(.bss.nofill*)   /* don't fill zero in startup file */
     /* This is used by the startup in order to initialize the .bss secion */
     _sbss = .;         /* define a global symbol at bss start */
     __bss_start__ = _sbss;
