@@ -49,7 +49,8 @@
 *****************************************************************************
 * 此linkscript 经过修改,用于创建bootloader程序
 * FLASH改为0x0800f000后4kB空间(Flash尾部4kB空间)
-* 添加".bss.nofill"段，不被启动文件覆盖
+* 添加".bss.nofill"段，不被启动文件覆盖，用于记录RAM中magic_bl检测结果
+* 删除".*init_array",".init"和".fini"段，本程序不需要使用，能节省空间
 */
 
 /* Entry Point */
@@ -89,9 +90,6 @@ SECTIONS
     *(.glue_7t)        /* glue thumb to arm code */
     *(.eh_frame)
 
-    KEEP (*(.init))
-    KEEP (*(.fini))
-
     . = ALIGN(4);
     _etext = .;        /* define a global symbols at end of code */
   } >FLASH
@@ -110,27 +108,6 @@ SECTIONS
     __exidx_start = .;
     *(.ARM.exidx*)
     __exidx_end = .;
-  } >FLASH
-
-  .preinit_array     :
-  {
-    PROVIDE_HIDDEN (__preinit_array_start = .);
-    KEEP (*(.preinit_array*))
-    PROVIDE_HIDDEN (__preinit_array_end = .);
-  } >FLASH
-  .init_array :
-  {
-    PROVIDE_HIDDEN (__init_array_start = .);
-    KEEP (*(SORT(.init_array.*)))
-    KEEP (*(.init_array*))
-    PROVIDE_HIDDEN (__init_array_end = .);
-  } >FLASH
-  .fini_array :
-  {
-    PROVIDE_HIDDEN (__fini_array_start = .);
-    KEEP (*(SORT(.fini_array.*)))
-    KEEP (*(.fini_array*))
-    PROVIDE_HIDDEN (__fini_array_end = .);
   } >FLASH
 
   /* used by the startup to initialize data */
@@ -192,6 +169,8 @@ SECTIONS
     libc.a ( * )
     libm.a ( * )
     libgcc.a ( * )
+    *(.init)
+    *(.fini)
   }
 
   .ARM.attributes 0 : { *(.ARM.attributes) }

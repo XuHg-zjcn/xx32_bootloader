@@ -40,9 +40,11 @@ COMFLAGS += -fmessage-length=0#   #
 COMFLAGS += -fsigned-char#        #
 COMFLAGS += -ffunction-sections#  #每个函数作为sections
 COMFLAGS += -fdata-sections#      #每个数据作为sections
-COMFLAGS += -freorder-functions
+COMFLAGS += -freorder-functions#  #重排序函数
 COMFLAGS += -fno-common#          #
-CXXFLAGS += -Wall#                #开启所有警告
+COMFLAGS += -frename-registers#   #寄存器重命名
+COMFLAGS += -flto#                #连接时优化
+COMFLAGS += -Wall#                #开启所有警告
 COMFLAGS += -Wunused#             #开启无用变量警告
 COMFLAGS += -Wuninitialized#      #开启无初始化警告
 COMFLAGS += -D$(MODEL_D)#        #定义型号宏供HAL库使用
