@@ -17,7 +17,7 @@
 #include "operations.h"
 #include "py32f0xx_ll_rcc.h"
 #include "py32f0xx_ll_bus.h"
-#include "py32f0xx_hal_flash.h"
+#include "py32f0xx_ll_flash.h"
 #include "flash.h"
 
 void Op_GoProgram(uint32_t addr)
@@ -67,9 +67,9 @@ void Op_EraseFlash(uint32_t addr, uint32_t size)
   if(addr < 0x08001000){
     return;
   }
-  HAL_FLASH_Unlock();
+  LL_FLASH_Unlock(FLASH);
   FLASH_PageErase_Block(addr, size);
-  HAL_FLASH_Lock();
+  LL_FLASH_Lock(FLASH);
 }
 
 //pbuff非4字节对齐会出错
@@ -81,14 +81,14 @@ void Op_WriteFlash(uint32_t addr, const uint8_t *pbuff, uint32_t size)
   if((size & 0x7f) != 0){ //必须为128字节的整数倍
     return;
   }
-  HAL_FLASH_Unlock();
+  LL_FLASH_Unlock(FLASH);
   while(size){
     FLASH_PageProgram_Block(addr, (uint32_t *)pbuff);
     addr += 128;
     pbuff += 128;
     size -= 128;
   }
-  HAL_FLASH_Lock();
+  LL_FLASH_Lock(FLASH);
 }
 
 //写入Flash时pbuff必须4字节对齐
