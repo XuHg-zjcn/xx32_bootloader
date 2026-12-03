@@ -19,11 +19,10 @@
 import pymodbus
 from pymodbus.client import ModbusSerialClient
 import device
+from dev_address import DEVICE_MBADDR
 
 #移除以下注释显示pymodbus调试信息
 #pymodbus.logging.pymodbus_apply_logging_config("DEBUG")
-
-DEVICE_MBADDR = 0x01
 
 client = ModbusSerialClient('/dev/ttyUSB0',
                             baudrate=250000,

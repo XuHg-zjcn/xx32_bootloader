@@ -19,9 +19,7 @@
 import sys
 from pymodbus.client import ModbusSerialClient
 import device
-
-
-DEVICE_MBADDR = 0x01
+from dev_address import DEVICE_MBADDR
 
 
 if __name__ == '__main__':

@@ -22,8 +22,8 @@ import math
 import pymodbus
 from pymodbus.client import ModbusSerialClient
 import device
+from dev_address import DEVICE_MBADDR
 
-DEVICE_MBADDR = 0x01
 PAGE_SIZE = 128
 MAX_TRYS = 10
 

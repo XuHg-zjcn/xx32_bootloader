@@ -26,8 +26,8 @@ MCU处于bootloader时能使用`write_file.py`更新固件等操作
 import serial
 import crcmod
 import struct
+from dev_address import DEVICE_MBADDR
 
-DEVICE_MBADDR = 0x01
 
 if __name__ == '__main__':
   calc = crcmod.predefined.mkPredefinedCrcFun('Modbus')
